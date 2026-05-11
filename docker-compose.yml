@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  purefox-dev:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      # Монтируем исходный код веб-интерфейса для горячей перезагрузки
+      - ./ext_tree/board/luckfox/rootfs_overlay/var/www:/var/www/html:ro
+      - ./ext_tree/board/luckfox/rootfs_overlay/opt:/opt:ro
+      - ./ext_tree/board/luckfox/rootfs_overlay/etc/init.d:/etc/init.d:ro
+      # Монтируем директорию для логов
+      - ./docker_logs:/var/log/lighttpd
+    environment:
+      - DEBUG=true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/status_fast.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

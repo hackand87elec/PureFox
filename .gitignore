@@ -1,28 +1,19 @@
 ```
-# Docker related
-.dockerenv
-Dockerfile
-docker-compose.yml
-docker-entrypoint.sh
+# Compiled binaries
+purefox-daemon
+purefox-daemon-arm
 
 # Build artifacts
-build/
-dist/
 *.o
 *.obj
 *.out
 
 # Dependencies
-node_modules/
-.venv/
-venv/
-__pycache__/
-*.egg-info/
+vendor/
 
 # Logs and temp files
 *.log
 *.tmp
-*.swp
 
 # Environment
 .env
@@ -32,39 +23,4 @@ __pycache__/
 # Editors
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Coverage
-.coverage
-coverage/
-htmlcov/
-
-# Distribution / Compressed
-*.zip
-*.gz
-*.tar
-*.tgz
-*.bz2
-*.xz
-*.7z
-*.rar
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
-*.tar.gz
-*.tar.bz2
-*.tar.xz
-*.tar.zst
 ```
